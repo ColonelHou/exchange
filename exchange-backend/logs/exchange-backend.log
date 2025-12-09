@@ -1,0 +1,291 @@
+2025-12-09 00:00:04.126 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s953ms).
+2025-12-09 00:05:47.171 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s969ms).
+2025-12-09 00:11:30.255 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s47ms).
+2025-12-09 00:16:43.204 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s959ms).
+2025-12-09 00:22:26.120 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s907ms).
+2025-12-09 00:27:39.065 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s945ms).
+2025-12-09 00:33:21.989 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s913ms).
+2025-12-09 00:38:35.014 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s27ms).
+2025-12-09 00:44:18.041 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s14ms).
+2025-12-09 00:50:01.002 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s944ms).
+2025-12-09 00:55:14.032 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s30ms).
+2025-12-09 01:00:56.982 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s941ms).
+2025-12-09 01:06:10.844 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s862ms).
+2025-12-09 01:11:53.871 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s16ms).
+2025-12-09 01:17:06.813 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s942ms).
+2025-12-09 01:22:49.796 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s972ms).
+2025-12-09 01:28:32.818 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s9ms).
+2025-12-09 01:33:45.713 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s897ms).
+2025-12-09 01:39:28.745 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s20ms).
+2025-12-09 01:41:58.446 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m29s701ms).
+2025-12-09 01:47:41.451 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s993ms).
+2025-12-09 01:52:54.464 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s15ms).
+2025-12-09 01:58:37.460 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s986ms).
+2025-12-09 02:04:20.481 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s9ms).
+2025-12-09 02:09:33.394 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s914ms).
+2025-12-09 02:15:16.360 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s956ms).
+2025-12-09 02:20:29.389 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s31ms).
+2025-12-09 02:26:12.345 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s946ms).
+2025-12-09 02:31:25.362 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s15ms).
+2025-12-09 02:37:08.397 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s16ms).
+2025-12-09 02:42:51.403 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s984ms).
+2025-12-09 02:48:04.329 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s926ms).
+2025-12-09 02:53:47.373 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s46ms).
+2025-12-09 02:59:00.321 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s947ms).
+2025-12-09 03:04:43.243 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s906ms).
+2025-12-09 03:09:56.256 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s14ms).
+2025-12-09 03:15:39.270 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s3ms).
+2025-12-09 03:20:52.525 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s254ms).
+2025-12-09 03:26:35.739 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s41ms).
+2025-12-09 03:32:18.658 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s914ms).
+2025-12-09 03:37:31.669 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s13ms).
+2025-12-09 03:43:14.628 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s952ms).
+2025-12-09 03:48:27.646 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s19ms).
+2025-12-09 03:54:10.652 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s983ms).
+2025-12-09 03:59:23.591 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s939ms).
+2025-12-09 04:05:06.608 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s7ms).
+2025-12-09 04:10:49.566 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s943ms).
+2025-12-09 04:16:02.584 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s21ms).
+2025-12-09 04:21:45.654 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s58ms).
+2025-12-09 04:26:58.673 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s17ms).
+2025-12-09 04:32:41.639 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s951ms).
+2025-12-09 04:37:54.660 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s20ms).
+2025-12-09 04:43:37.633 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s945ms).
+2025-12-09 04:49:20.651 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s4ms).
+2025-12-09 04:54:33.687 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s40ms).
+2025-12-09 05:00:16.623 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s927ms).
+2025-12-09 05:05:29.634 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s11ms).
+2025-12-09 05:11:12.577 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s931ms).
+2025-12-09 05:16:25.522 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s948ms).
+2025-12-09 05:22:08.578 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s55ms).
+2025-12-09 05:27:51.620 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s17ms).
+2025-12-09 05:33:04.663 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s48ms).
+2025-12-09 05:38:47.608 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s936ms).
+2025-12-09 05:44:00.644 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s35ms).
+2025-12-09 05:49:44.519 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s863ms).
+2025-12-09 05:54:57.533 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s15ms).
+2025-12-09 06:00:40.529 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s990ms).
+2025-12-09 06:06:23.468 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s928ms).
+2025-12-09 06:11:36.485 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m13s17ms).
+2025-12-09 06:17:15.141 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m8s644ms).
+2025-12-09 06:22:28.126 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s985ms).
+2025-12-09 06:28:11.087 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s948ms).
+2025-12-09 06:33:24.034 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s950ms).
+2025-12-09 06:39:07.021 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s985ms).
+2025-12-09 06:44:49.970 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s941ms).
+2025-12-09 06:50:02.929 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s959ms).
+2025-12-09 06:55:45.875 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s932ms).
+2025-12-09 07:00:58.814 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s941ms).
+2025-12-09 07:06:41.760 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m12s937ms).
+2025-12-09 07:08:27.862 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m46s101ms).
+2025-12-09 07:12:47.400 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m49s525ms).
+2025-12-09 08:37:06.035 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h23m48s621ms).
+2025-12-09 08:45:02.484 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m56s451ms).
+2025-12-09 08:55:44.901 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m12s405ms).
+2025-12-09 09:38:35.366 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:35.441 [http-nio-8080-exec-9] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:41.500 [http-nio-8080-exec-7] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:41.546 [http-nio-8080-exec-7] DEBUG c.e.mapper.UserMapper.selectByEmail - ==>  Preparing: SELECT * FROM users WHERE email = ?
+2025-12-09 09:38:41.549 [http-nio-8080-exec-7] DEBUG c.e.mapper.UserMapper.selectByEmail - ==> Parameters: user1@exchange.local(String)
+2025-12-09 09:38:41.589 [http-nio-8080-exec-7] DEBUG c.e.mapper.UserMapper.selectByEmail - <==      Total: 1
+2025-12-09 09:38:42.564 [http-nio-8080-exec-9] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:42.563 [http-nio-8080-exec-8] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:42.563 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:42.563 [http-nio-8080-exec-1] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:42.577 [http-nio-8080-exec-8] INFO  c.e.controller.LeverageController - 获取借贷限额
+2025-12-09 09:38:42.577 [http-nio-8080-exec-1] INFO  c.e.controller.LeverageController - 获取开仓头寸列表
+2025-12-09 09:38:42.577 [http-nio-8080-exec-9] INFO  c.e.controller.LeverageController - 获取风险摘要
+2025-12-09 09:38:42.584 [http-nio-8080-exec-3] DEBUG c.e.m.T.findByIsActiveTrue - ==>  Preparing: SELECT * FROM trading_pairs WHERE is_active = true
+2025-12-09 09:38:42.586 [http-nio-8080-exec-3] DEBUG c.e.m.T.findByIsActiveTrue - ==> Parameters: 
+2025-12-09 09:38:42.586 [http-nio-8080-exec-1] INFO  c.e.service.LeverageServiceSimple - 获取用户 1 的开仓头寸列表
+2025-12-09 09:38:42.593 [http-nio-8080-exec-1] DEBUG c.e.m.L.findOpenPositions - ==>  Preparing: SELECT * FROM leverage_positions WHERE user_id = ? AND status = 'OPEN' ORDER BY opened_at DESC
+2025-12-09 09:38:42.593 [http-nio-8080-exec-1] DEBUG c.e.m.L.findOpenPositions - ==> Parameters: 1(Long)
+2025-12-09 09:38:42.614 [http-nio-8080-exec-1] DEBUG c.e.m.L.findOpenPositions - <==      Total: 0
+2025-12-09 09:38:42.622 [http-nio-8080-exec-3] DEBUG c.e.m.T.findByIsActiveTrue - <==      Total: 4
+2025-12-09 09:38:43.169 [http-nio-8080-exec-10] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.169 [http-nio-8080-exec-6] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.169 [http-nio-8080-exec-2] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.175 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 09:38:43.176 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), BTC(String)
+2025-12-09 09:38:43.197 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 09:38:43.198 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 09:38:43.198 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), ETH(String)
+2025-12-09 09:38:43.198 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 09:38:43.199 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 09:38:43.199 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), USDT(String)
+2025-12-09 09:38:43.200 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 09:38:43.202 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 09:38:43.202 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), BNB(String)
+2025-12-09 09:38:43.203 [http-nio-8080-exec-2] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 09:38:43.204 [http-nio-8080-exec-2] DEBUG c.e.mapper.WalletMapper.findByUserId - ==>  Preparing: SELECT * FROM wallets WHERE user_id = ?
+2025-12-09 09:38:43.204 [http-nio-8080-exec-2] DEBUG c.e.mapper.WalletMapper.findByUserId - ==> Parameters: 1(Long)
+2025-12-09 09:38:43.215 [http-nio-8080-exec-2] DEBUG c.e.mapper.WalletMapper.findByUserId - <==      Total: 4
+2025-12-09 09:38:43.772 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.772 [http-nio-8080-exec-5] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.774 [http-nio-8080-exec-7] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:43.786 [http-nio-8080-exec-5] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 09:38:43.792 [http-nio-8080-exec-5] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 09:38:43.812 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 09:38:43.812 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 09:38:43.814 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 2147483647(Integer)
+2025-12-09 09:38:43.814 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 20(Integer)
+2025-12-09 09:38:43.817 [http-nio-8080-exec-5] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 09:38:43.834 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 09:38:43.835 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 09:38:43.836 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 09:38:43.839 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 09:38:43.842 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 09:38:43.842 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 09:38:43.847 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 09:38:43.853 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 09:38:43.856 [http-nio-8080-exec-7] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 09:38:43.856 [http-nio-8080-exec-7] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 09:38:43.857 [http-nio-8080-exec-7] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 09:38:48.500 [http-nio-8080-exec-6] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 09:38:48.505 [http-nio-8080-exec-6] INFO  c.e.controller.LeverageController - 获取头寸列表 - page: 0, size: 10, status: null, side: null, symbol: null
+2025-12-09 15:59:19.271 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s823ms), soft-evicting connections from pool.
+2025-12-09 17:27:37.899 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-12-09 17:27:37.924 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-12-09 17:27:59.705 [restartedMain] INFO  com.exchange.ExchangeApplication - Starting ExchangeApplication using Java 1.8.0_181 on houningning-4.local with PID 23571 (/Users/data/exchange-backend/target/classes started by yiche in /Users/data/exchange-backend)
+2025-12-09 17:27:59.706 [restartedMain] DEBUG com.exchange.ExchangeApplication - Running with Spring Boot v2.7.15, Spring v5.3.29
+2025-12-09 17:27:59.708 [restartedMain] INFO  com.exchange.ExchangeApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-09 17:27:59.762 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-09 17:27:59.762 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-09 17:28:00.825 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-12-09 17:28:00.826 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-12-09 17:28:00.858 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 20 ms. Found 0 Redis repository interfaces.
+2025-12-09 17:28:01.023 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-09 17:28:01.777 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-09 17:28:01.786 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-09 17:28:01.786 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.79]
+2025-12-09 17:28:01.829 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-12-09 17:28:01.829 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2067 ms
+2025-12-09 17:28:02.043 [restartedMain] DEBUG c.e.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2025-12-09 17:28:02.135 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-09 17:28:02.625 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 17a83f31-bdc4-4483-bcb9-608a52d50e83
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-09 17:28:03.033 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@239569c0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@66bed81c, org.springframework.security.web.context.SecurityContextPersistenceFilter@ee4f655, org.springframework.security.web.header.HeaderWriterFilter@67c3f769, org.springframework.web.filter.CorsFilter@7538a660, org.springframework.security.web.authentication.logout.LogoutFilter@7193ab67, com.exchange.config.JwtAuthenticationFilter@2f27dac3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@685a7d15, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7de13f4a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6dcb183b, org.springframework.security.web.session.SessionManagementFilter@7b73904b, org.springframework.security.web.access.ExceptionTranslationFilter@6f3bcf80, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5fd7c0a8]
+2025-12-09 17:28:03.461 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-09 17:28:03.519 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-12-09 17:28:03.540 [restartedMain] INFO  com.exchange.ExchangeApplication - Started ExchangeApplication in 4.436 seconds (JVM running for 4.925)
+2025-12-09 17:28:03.673 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-09 17:28:03.673 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-09 17:28:03.675 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-12-09 17:28:19.714 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:19.851 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-09 17:28:19.988 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-09 17:28:20.038 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - ==>  Preparing: SELECT * FROM users WHERE email = ?
+2025-12-09 17:28:20.056 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - ==> Parameters: user1@exchange.local(String)
+2025-12-09 17:28:20.079 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - <==      Total: 1
+2025-12-09 17:28:22.060 [http-nio-8080-exec-5] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:22.175 [http-nio-8080-exec-7] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:26.305 [http-nio-8080-exec-9] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:26.350 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:26.350 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:26.363 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:32.943 [http-nio-8080-exec-6] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:32.943 [http-nio-8080-exec-5] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:32.943 [http-nio-8080-exec-2] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:32.943 [http-nio-8080-exec-4] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:32.957 [http-nio-8080-exec-2] INFO  c.e.controller.LeverageController - 获取风险摘要
+2025-12-09 17:28:32.957 [http-nio-8080-exec-6] INFO  c.e.controller.LeverageController - 获取开仓头寸列表
+2025-12-09 17:28:32.957 [http-nio-8080-exec-5] INFO  c.e.controller.LeverageController - 获取借贷限额
+2025-12-09 17:28:32.966 [http-nio-8080-exec-4] DEBUG c.e.m.T.findByIsActiveTrue - ==>  Preparing: SELECT * FROM trading_pairs WHERE is_active = true
+2025-12-09 17:28:32.966 [http-nio-8080-exec-6] INFO  c.e.service.LeverageServiceSimple - 获取用户 1 的开仓头寸列表
+2025-12-09 17:28:32.969 [http-nio-8080-exec-4] DEBUG c.e.m.T.findByIsActiveTrue - ==> Parameters: 
+2025-12-09 17:28:32.994 [http-nio-8080-exec-6] DEBUG c.e.m.L.findOpenPositions - ==>  Preparing: SELECT * FROM leverage_positions WHERE user_id = ? AND status = 'OPEN' ORDER BY opened_at DESC
+2025-12-09 17:28:32.998 [http-nio-8080-exec-6] DEBUG c.e.m.L.findOpenPositions - ==> Parameters: 1(Long)
+2025-12-09 17:28:33.006 [http-nio-8080-exec-4] DEBUG c.e.m.T.findByIsActiveTrue - <==      Total: 4
+2025-12-09 17:28:33.024 [http-nio-8080-exec-6] DEBUG c.e.m.L.findOpenPositions - <==      Total: 0
+2025-12-09 17:28:38.955 [http-nio-8080-exec-10] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:38.955 [http-nio-8080-exec-1] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:38.974 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:39.128 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 17:28:39.136 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), BTC(String)
+2025-12-09 17:28:39.154 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 17:28:39.156 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 17:28:39.157 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), ETH(String)
+2025-12-09 17:28:39.158 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 17:28:39.159 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 17:28:39.159 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), USDT(String)
+2025-12-09 17:28:39.160 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 17:28:39.160 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==>  Preparing: SELECT COUNT(*) > 0 FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 17:28:39.161 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - ==> Parameters: 1(Long), BNB(String)
+2025-12-09 17:28:39.162 [http-nio-8080-exec-1] DEBUG c.e.m.W.existsByUserIdAndCurrency - <==      Total: 1
+2025-12-09 17:28:39.169 [http-nio-8080-exec-1] DEBUG c.e.mapper.WalletMapper.findByUserId - ==>  Preparing: SELECT * FROM wallets WHERE user_id = ?
+2025-12-09 17:28:39.170 [http-nio-8080-exec-1] DEBUG c.e.mapper.WalletMapper.findByUserId - ==> Parameters: 1(Long)
+2025-12-09 17:28:39.177 [http-nio-8080-exec-1] DEBUG c.e.mapper.WalletMapper.findByUserId - <==      Total: 4
+2025-12-09 17:28:46.023 [http-nio-8080-exec-4] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:46.038 [http-nio-8080-exec-6] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:46.043 [http-nio-8080-exec-2] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:46.044 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:46.045 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:46.057 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:46.081 [http-nio-8080-exec-6] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 17:28:46.081 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 17:28:46.087 [http-nio-8080-exec-6] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 20(Integer)
+2025-12-09 17:28:46.087 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 2147483647(Integer)
+2025-12-09 17:28:46.102 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 17:28:46.104 [http-nio-8080-exec-2] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 17:28:46.104 [http-nio-8080-exec-6] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 17:28:46.104 [http-nio-8080-exec-6] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 17:28:46.104 [http-nio-8080-exec-2] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 17:28:46.105 [http-nio-8080-exec-6] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 17:28:46.108 [http-nio-8080-exec-2] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 17:28:46.108 [http-nio-8080-exec-6] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 17:28:46.114 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:46.117 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:46.125 [http-nio-8080-exec-2] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:53.361 [http-nio-8080-exec-8] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:53.373 [http-nio-8080-exec-8] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:53.375 [http-nio-8080-exec-8] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:53.381 [http-nio-8080-exec-8] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:54.780 [http-nio-8080-exec-9] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:54.780 [http-nio-8080-exec-7] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:54.779 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:54.806 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 17:28:54.806 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT ?, ?
+2025-12-09 17:28:54.808 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:54.809 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 20(Integer)
+2025-12-09 17:28:54.809 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:54.809 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - ==> Parameters: 1(Long), 0(Integer), 2147483647(Integer)
+2025-12-09 17:28:54.829 [http-nio-8080-exec-9] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 17:28:54.829 [http-nio-8080-exec-7] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:54.829 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdWithPagination - <==      Total: 8
+2025-12-09 17:28:54.830 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 17:28:54.830 [http-nio-8080-exec-9] DEBUG c.e.mapper.OrderMapper.countByUserId - ==>  Preparing: SELECT COUNT(*) FROM orders WHERE user_id = ?
+2025-12-09 17:28:54.831 [http-nio-8080-exec-9] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 17:28:54.831 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - ==> Parameters: 1(Long)
+2025-12-09 17:28:54.832 [http-nio-8080-exec-9] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 17:28:54.832 [http-nio-8080-exec-3] DEBUG c.e.mapper.OrderMapper.countByUserId - <==      Total: 1
+2025-12-09 17:28:54.841 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:54.842 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:54.862 [http-nio-8080-exec-3] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:55.952 [http-nio-8080-exec-10] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:55.965 [http-nio-8080-exec-10] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:28:55.966 [http-nio-8080-exec-10] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:28:55.970 [http-nio-8080-exec-10] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:28:56.874 [http-nio-8080-exec-5] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:28:56.881 [http-nio-8080-exec-5] INFO  c.e.controller.LeverageController - 获取头寸列表 - page: 0, size: 10, status: null, side: null, symbol: null
+2025-12-09 17:29:01.250 [http-nio-8080-exec-4] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:29:01.259 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==>  Preparing: SELECT o.*, tp.symbol as trading_pair_symbol FROM orders o LEFT JOIN trading_pairs tp ON o.trading_pair_id = tp.id WHERE o.user_id = ? AND o.status IN ( ? , ? )
+2025-12-09 17:29:01.260 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - ==> Parameters: 1(Long), PENDING(String), PARTIAL(String)
+2025-12-09 17:29:01.266 [http-nio-8080-exec-4] DEBUG c.e.m.O.selectByUserIdAndStatusIn - <==      Total: 7
+2025-12-09 17:29:05.327 [http-nio-8080-exec-2] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-09 17:29:05.374 [http-nio-8080-exec-2] DEBUG c.e.mapper.UserMapper.selectById - ==>  Preparing: SELECT * FROM users WHERE id = ?
+2025-12-09 17:29:05.375 [http-nio-8080-exec-2] DEBUG c.e.mapper.UserMapper.selectById - ==> Parameters: 1(Long)
+2025-12-09 17:29:05.380 [http-nio-8080-exec-2] DEBUG c.e.mapper.UserMapper.selectById - <==      Total: 1
+2025-12-09 17:29:05.381 [http-nio-8080-exec-2] DEBUG c.e.m.TradingPairMapper.selectById - ==>  Preparing: SELECT * FROM trading_pairs WHERE id = ?
+2025-12-09 17:29:05.381 [http-nio-8080-exec-2] DEBUG c.e.m.TradingPairMapper.selectById - ==> Parameters: 1(Long)
+2025-12-09 17:29:05.385 [http-nio-8080-exec-2] DEBUG c.e.m.TradingPairMapper.selectById - <==      Total: 1
+2025-12-09 17:29:05.386 [http-nio-8080-exec-2] DEBUG c.e.m.W.findByUserIdAndCurrency - ==>  Preparing: SELECT * FROM wallets WHERE user_id = ? AND currency = ?
+2025-12-09 17:29:05.386 [http-nio-8080-exec-2] DEBUG c.e.m.W.findByUserIdAndCurrency - ==> Parameters: 1(Long), USDT(String)
+2025-12-09 17:29:05.389 [http-nio-8080-exec-2] DEBUG c.e.m.W.findByUserIdAndCurrency - <==      Total: 1
+2025-12-09 17:29:05.395 [http-nio-8080-exec-2] WARN  c.e.common.GlobalExceptionHandler - ExchangeException: Insufficient available balance to freeze
+2025-12-09 17:29:05.401 [http-nio-8080-exec-2] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.exchange.common.ExchangeException: Insufficient available balance to freeze]
+2025-12-09 17:32:17.289 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-12-09 17:32:17.309 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

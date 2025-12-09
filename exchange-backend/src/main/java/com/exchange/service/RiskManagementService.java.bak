@@ -1,0 +1,291 @@
+package com.exchange.service;
+
+import com.exchange.domain.LeveragePosition;
+import com.exchange.mapper.LeveragePositionMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * 风险管理服务
+ */
+@Slf4j
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class RiskManagementService {
+
+    private final LeveragePositionMapper positionMapper;
+
+    // 风险等级阈值
+    private static final BigDecimal CRITICAL_THRESHOLD = new BigDecimal("0.05");  // 5% - 危险
+    private static final BigDecimal HIGH_THRESHOLD = new BigDecimal("0.10");      // 10% - 高风险
+    private static final BigDecimal MEDIUM_THRESHOLD = new BigDecimal("0.25");    // 25% - 中等风险
+    private static final BigDecimal LOW_THRESHOLD = new BigDecimal("0.50");       // 50% - 低风险
+
+    /**
+     * 获取用户的风险评分 (0-100)
+     */
+    public int calculateUserRiskScore(Long userId) {
+        List<LeveragePosition> positions = positionMapper.selectOpenPositions(userId);
+
+        if (positions.isEmpty()) {
+            return 0;
+        }
+
+        int totalScore = 0;
+        for (LeveragePosition position : positions) {
+            totalScore += calculatePositionRiskScore(position);
+        }
+
+        return Math.min(100, totalScore / Math.max(1, positions.size()));
+    }
+
+    /**
+     * 计算单个头寸的风险分数
+     */
+    public int calculatePositionRiskScore(LeveragePosition position) {
+        if (position.getMarginRate() == null) {
+            return 0;
+        }
+
+        BigDecimal marginRate = position.getMarginRate();
+
+        // 基于保证金率的风险分数
+        if (marginRate.compareTo(CRITICAL_THRESHOLD) < 0) {
+            return 100; // 危险
+        } else if (marginRate.compareTo(HIGH_THRESHOLD) < 0) {
+            return 75;  // 高风险
+        } else if (marginRate.compareTo(MEDIUM_THRESHOLD) < 0) {
+            return 50;  // 中等风险
+        } else if (marginRate.compareTo(LOW_THRESHOLD) < 0) {
+            return 25;  // 低风险
+        } else {
+            return 10;  // 安全
+        }
+    }
+
+    /**
+     * 获取头寸的风险等级
+     */
+    public String getRiskLevel(LeveragePosition position) {
+        if (position.getMarginRate() == null) {
+            return "UNKNOWN";
+        }
+
+        BigDecimal marginRate = position.getMarginRate();
+
+        if (marginRate.compareTo(CRITICAL_THRESHOLD) < 0) {
+            return "CRITICAL";  // 需要立即清算
+        } else if (marginRate.compareTo(HIGH_THRESHOLD) < 0) {
+            return "HIGH";      // 高风险
+        } else if (marginRate.compareTo(MEDIUM_THRESHOLD) < 0) {
+            return "MEDIUM";    // 中等风险
+        } else {
+            return "LOW";       // 低风险
+        }
+    }
+
+    /**
+     * 检查头寸是否应该清算
+     */
+    public boolean shouldLiquidate(LeveragePosition position) {
+        if (position.getMarginRate() == null) {
+            return false;
+        }
+
+        return position.getMarginRate().compareTo(position.getMaintenanceMarginRate()) < 0;
+    }
+
+    /**
+     * 获取用户总的借贷额度
+     */
+    public BigDecimal getUserTotalBorrowLimit(Long userId) {
+        BigDecimal totalBorrow = positionMapper.selectTotalLoanAmount(userId);
+
+        // 假设总借贷限额为 1000000 USDT
+        BigDecimal maxBorrowLimit = new BigDecimal("1000000");
+
+        return maxBorrowLimit.subtract(totalBorrow);
+    }
+
+    /**
+     * 获取用户的保证金使用率
+     */
+    public BigDecimal getUserMarginUtilization(Long userId) {
+        List<LeveragePosition> positions = positionMapper.selectOpenPositions(userId);
+
+        if (positions.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+
+        BigDecimal totalMarginUsed = BigDecimal.ZERO;
+        BigDecimal totalBorrow = BigDecimal.ZERO;
+
+        for (LeveragePosition position : positions) {
+            totalMarginUsed = totalMarginUsed.add(position.getInitialMargin() != null ? position.getInitialMargin() : BigDecimal.ZERO);
+            totalBorrow = totalBorrow.add(position.getLoanAmount());
+        }
+
+        // 保证金使用率 = 借贷金额 / (保证金 + 借贷金额)
+        BigDecimal totalValue = totalMarginUsed.add(totalBorrow);
+        if (totalValue.compareTo(BigDecimal.ZERO) > 0) {
+            return totalBorrow.divide(totalValue, 4, java.math.RoundingMode.HALF_UP);
+        }
+
+        return BigDecimal.ZERO;
+    }
+
+    /**
+     * 检查用户是否有过度杠杆
+     */
+    public boolean isOverLeveraged(Long userId) {
+        BigDecimal marginUtilization = getUserMarginUtilization(userId);
+        // 如果利用率超过 90%，认为过度杠杆
+        return marginUtilization.compareTo(new BigDecimal("0.9")) > 0;
+    }
+
+    /**
+     * 获取用户的风险摘要
+     */
+    public RiskSummary getUserRiskSummary(Long userId) {
+        List<LeveragePosition> positions = positionMapper.selectOpenPositions(userId);
+
+        int criticalCount = 0;
+        int highCount = 0;
+        int mediumCount = 0;
+        int totalPositions = positions.size();
+        BigDecimal totalPnL = BigDecimal.ZERO;
+        BigDecimal maxDrawdown = BigDecimal.ZERO;
+
+        for (LeveragePosition position : positions) {
+            String riskLevel = getRiskLevel(position);
+            if ("CRITICAL".equals(riskLevel)) {
+                criticalCount++;
+            } else if ("HIGH".equals(riskLevel)) {
+                highCount++;
+            } else if ("MEDIUM".equals(riskLevel)) {
+                mediumCount++;
+            }
+
+            if (position.getPnl() != null) {
+                totalPnL = totalPnL.add(position.getPnl());
+            }
+
+            if (position.getPnlRate() != null && position.getPnlRate().compareTo(maxDrawdown) < 0) {
+                maxDrawdown = position.getPnlRate();
+            }
+        }
+
+        return RiskSummary.builder()
+            .riskScore(calculateUserRiskScore(userId))
+            .totalPositions(totalPositions)
+            .criticalPositions(criticalCount)
+            .highRiskPositions(highCount)
+            .mediumRiskPositions(mediumCount)
+            .totalPnL(totalPnL)
+            .maxDrawdown(maxDrawdown)
+            .marginUtilization(getUserMarginUtilization(userId))
+            .isOverLeveraged(isOverLeveraged(userId))
+            .build();
+    }
+
+    /**
+     * 风险摘要内部类
+     */
+    public static class RiskSummary {
+        public int riskScore;
+        public int totalPositions;
+        public int criticalPositions;
+        public int highRiskPositions;
+        public int mediumRiskPositions;
+        public BigDecimal totalPnL;
+        public BigDecimal maxDrawdown;
+        public BigDecimal marginUtilization;
+        public boolean isOverLeveraged;
+
+        public RiskSummary(int riskScore, int totalPositions, int criticalPositions, int highRiskPositions,
+                          int mediumRiskPositions, BigDecimal totalPnL, BigDecimal maxDrawdown,
+                          BigDecimal marginUtilization, boolean isOverLeveraged) {
+            this.riskScore = riskScore;
+            this.totalPositions = totalPositions;
+            this.criticalPositions = criticalPositions;
+            this.highRiskPositions = highRiskPositions;
+            this.mediumRiskPositions = mediumRiskPositions;
+            this.totalPnL = totalPnL;
+            this.maxDrawdown = maxDrawdown;
+            this.marginUtilization = marginUtilization;
+            this.isOverLeveraged = isOverLeveraged;
+        }
+
+        public static RiskSummaryBuilder builder() {
+            return new RiskSummaryBuilder();
+        }
+
+        public static class RiskSummaryBuilder {
+            private int riskScore;
+            private int totalPositions;
+            private int criticalPositions;
+            private int highRiskPositions;
+            private int mediumRiskPositions;
+            private BigDecimal totalPnL;
+            private BigDecimal maxDrawdown;
+            private BigDecimal marginUtilization;
+            private boolean isOverLeveraged;
+
+            public RiskSummaryBuilder riskScore(int riskScore) {
+                this.riskScore = riskScore;
+                return this;
+            }
+
+            public RiskSummaryBuilder totalPositions(int totalPositions) {
+                this.totalPositions = totalPositions;
+                return this;
+            }
+
+            public RiskSummaryBuilder criticalPositions(int criticalPositions) {
+                this.criticalPositions = criticalPositions;
+                return this;
+            }
+
+            public RiskSummaryBuilder highRiskPositions(int highRiskPositions) {
+                this.highRiskPositions = highRiskPositions;
+                return this;
+            }
+
+            public RiskSummaryBuilder mediumRiskPositions(int mediumRiskPositions) {
+                this.mediumRiskPositions = mediumRiskPositions;
+                return this;
+            }
+
+            public RiskSummaryBuilder totalPnL(BigDecimal totalPnL) {
+                this.totalPnL = totalPnL;
+                return this;
+            }
+
+            public RiskSummaryBuilder maxDrawdown(BigDecimal maxDrawdown) {
+                this.maxDrawdown = maxDrawdown;
+                return this;
+            }
+
+            public RiskSummaryBuilder marginUtilization(BigDecimal marginUtilization) {
+                this.marginUtilization = marginUtilization;
+                return this;
+            }
+
+            public RiskSummaryBuilder isOverLeveraged(boolean isOverLeveraged) {
+                this.isOverLeveraged = isOverLeveraged;
+                return this;
+            }
+
+            public RiskSummary build() {
+                return new RiskSummary(riskScore, totalPositions, criticalPositions, highRiskPositions,
+                    mediumRiskPositions, totalPnL, maxDrawdown, marginUtilization, isOverLeveraged);
+            }
+        }
+    }
+}

@@ -1,0 +1,228 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.exchange:exchange-backend >--------------------
+[INFO] Building Exchange Backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:2.7.15:run (default-cli) > test-compile @ exchange-backend >>>
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ exchange-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ exchange-backend ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ exchange-backend ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /Users/data/exchange-backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ exchange-backend ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 2 source files to /Users/data/exchange-backend/target/test-classes
+[INFO] 
+[INFO] <<< spring-boot:2.7.15:run (default-cli) < test-compile @ exchange-backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:2.7.15:run (default-cli) @ exchange-backend ---
+[INFO] Attaching agents: []
+19:22:23.868 [Thread-0] DEBUG org.springframework.boot.devtools.restart.classloader.RestartClassLoader - Created RestartClassLoader org.springframework.boot.devtools.restart.classloader.RestartClassLoader@2704c6e2
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.15)
+
+2025-12-07 19:22:24.359 [restartedMain] INFO  com.exchange.ExchangeApplication - Starting ExchangeApplication using Java 1.8.0_181 on localhost with PID 77168 (/Users/data/exchange-backend/target/classes started by yiche in /Users/data/exchange-backend)
+2025-12-07 19:22:24.360 [restartedMain] DEBUG com.exchange.ExchangeApplication - Running with Spring Boot v2.7.15, Spring v5.3.29
+2025-12-07 19:22:24.361 [restartedMain] INFO  com.exchange.ExchangeApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 19:22:24.420 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-07 19:22:24.420 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-07 19:22:25.246 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-12-07 19:22:25.248 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-12-07 19:22:25.280 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 22 ms. Found 0 Redis repository interfaces.
+2025-12-07 19:22:25.418 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-07 19:22:26.043 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-07 19:22:26.052 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-07 19:22:26.052 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.79]
+2025-12-07 19:22:26.091 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-12-07 19:22:26.092 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1671 ms
+2025-12-07 19:22:26.320 [restartedMain] DEBUG c.e.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2025-12-07 19:22:26.410 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-07 19:22:26.825 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 023c1fe4-f216-4109-875a-9961b3ed43e5
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 19:22:27.070 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6fa51ba1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@21ffacc0, org.springframework.security.web.context.SecurityContextPersistenceFilter@62d708f, org.springframework.security.web.header.HeaderWriterFilter@4e42130b, org.springframework.web.filter.CorsFilter@1259711b, org.springframework.security.web.authentication.logout.LogoutFilter@54d885e1, com.exchange.config.JwtAuthenticationFilter@2a6f188c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@752948f7, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@229eca2a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@29d8e35a, org.springframework.security.web.session.SessionManagementFilter@7e98a5af, org.springframework.security.web.access.ExceptionTranslationFilter@8dac66f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@1a7a8082]
+2025-12-07 19:22:27.460 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-07 19:22:27.522 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-12-07 19:22:27.539 [restartedMain] INFO  com.exchange.ExchangeApplication - Started ExchangeApplication in 3.662 seconds (JVM running for 4.114)
+2025-12-07 19:22:31.022 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-07 19:22:31.022 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-07 19:22:31.026 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2025-12-07 19:22:31.228 [http-nio-8080-exec-1] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-07 19:23:14.296 [http-nio-8080-exec-2] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-07 19:24:18.870 [http-nio-8080-exec-3] DEBUG c.e.config.JwtAuthenticationFilter - JWT validation successful for user: user1@exchange.local
+2025-12-07 19:24:18.984 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-07 19:24:19.107 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-07 19:24:19.142 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - ==>  Preparing: SELECT * FROM users WHERE email = ?
+2025-12-07 19:24:19.156 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - ==> Parameters: user1@exchange.local(String)
+2025-12-07 19:24:19.176 [http-nio-8080-exec-3] DEBUG c.e.mapper.UserMapper.selectByEmail - <==      Total: 1
+2025-12-07 19:25:43.988 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 108 class path changes (0 additions, 108 deletions, 0 modifications)
+2025-12-07 19:25:46.001 [Thread-6] WARN  o.apache.tomcat.util.net.NioEndpoint - Failed to unlock acceptor for [http-nio-8080] because the local address was not available
+2025-12-07 19:25:46.002 [Thread-6] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-12-07 19:25:46.003 [Thread-6] INFO  o.a.c.c.C.[.[localhost].[/api] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2025-12-07 19:25:46.007 [http-nio-8080-Acceptor] ERROR org.apache.tomcat.util.net.Acceptor - Socket accept failed
+java.nio.channels.AsynchronousCloseException: null
+	at java.nio.channels.spi.AbstractInterruptibleChannel.end(AbstractInterruptibleChannel.java:205)
+	at sun.nio.ch.ServerSocketChannelImpl.accept(ServerSocketChannelImpl.java:257)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:548)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:79)
+	at org.apache.tomcat.util.net.Acceptor.run(Acceptor.java:129)
+	at java.lang.Thread.run(Thread.java:748)
+2025-12-07 19:25:46.020 [Thread-6] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [api] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:215)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:2078)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1093)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2025-12-07 19:25:46.021 [Thread-6] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [api] appears to have started a thread named [MySQL Statement Cancellation Timer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ java.lang.Object.wait(Object.java:502)
+ java.util.TimerThread.mainLoop(Timer.java:526)
+ java.util.TimerThread.run(Timer.java:505)
+2025-12-07 19:25:46.090 [Thread-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-12-07 19:25:46.114 [Thread-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.15)
+
+2025-12-07 19:25:46.586 [restartedMain] INFO  com.exchange.ExchangeApplication - Starting ExchangeApplication using Java 1.8.0_181 on localhost with PID 77168 (/Users/data/exchange-backend/target/classes started by yiche in /Users/data/exchange-backend)
+2025-12-07 19:25:46.587 [restartedMain] DEBUG com.exchange.ExchangeApplication - Running with Spring Boot v2.7.15, Spring v5.3.29
+2025-12-07 19:25:46.588 [restartedMain] INFO  com.exchange.ExchangeApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 19:25:46.850 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-12-07 19:25:46.850 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-12-07 19:25:46.855 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2025-12-07 19:25:46.928 [restartedMain] WARN  o.m.s.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.exchange]' package. Please check your configuration.
+2025-12-07 19:25:47.084 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-07 19:25:47.089 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-07 19:25:47.089 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.79]
+2025-12-07 19:25:47.095 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-12-07 19:25:47.095 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 498 ms
+2025-12-07 19:25:47.285 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-07 19:25:47.362 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 674ffcfa-88dc-40a8-8e7d-9178c36dc986
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 19:25:47.390 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@797b54ed, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@43181f13, org.springframework.security.web.context.SecurityContextPersistenceFilter@1ce4ca85, org.springframework.security.web.header.HeaderWriterFilter@1b1ca979, org.springframework.security.web.csrf.CsrfFilter@4a6966f7, org.springframework.security.web.authentication.logout.LogoutFilter@351aae, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@6d84652c, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@6251bc3f, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@8943768, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@fb88fef, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1f69b573, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@61408086, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@48a012fb, org.springframework.security.web.session.SessionManagementFilter@1a433a33, org.springframework.security.web.access.ExceptionTranslationFilter@721e2208, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@45d12908]
+2025-12-07 19:25:47.408 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-07 19:25:47.423 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-12-07 19:25:47.432 [restartedMain] INFO  com.exchange.ExchangeApplication - Started ExchangeApplication in 1.128 seconds (JVM running for 204.008)
+2025-12-07 19:25:47.437 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter,org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   SpringBootWebSecurityConfiguration.WebSecurityEnablerConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingAutoConfiguration#taskScheduler matched:
+      - @ConditionalOnBean (names: org.springframework.context.annotation.internalScheduledAnnotationProcessor; SearchStrategy: all) found bean 'org.springframework.context.annotation.internalScheduledAnnotationProcessor'; @ConditionalOnMissingBean (types: org.springframework.scheduling.annotation.SchedulingConfigurer,org.springframework.scheduling.TaskScheduler,java.util.concurrent.ScheduledExecutorService; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-12-07 19:26:15.026 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2025-12-07 19:26:17.032 [Thread-9] WARN  o.apache.tomcat.util.net.NioEndpoint - Failed to unlock acceptor for [http-nio-8080] because the local address was not available
+2025-12-07 19:26:17.032 [http-nio-8080-Acceptor] ERROR org.apache.tomcat.util.net.Acceptor - Socket accept failed
+java.nio.channels.AsynchronousCloseException: null
+	at java.nio.channels.spi.AbstractInterruptibleChannel.end(AbstractInterruptibleChannel.java:205) ~[na:1.8.0_181]
+	at sun.nio.ch.ServerSocketChannelImpl.accept(ServerSocketChannelImpl.java:257) ~[na:1.8.0_181]
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:548) ~[tomcat-embed-core-9.0.79.jar:9.0.79]
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:79) ~[tomcat-embed-core-9.0.79.jar:9.0.79]
+	at org.apache.tomcat.util.net.Acceptor.run(Acceptor.java:129) ~[tomcat-embed-core-9.0.79.jar:9.0.79]
+	at java.lang.Thread.run(Thread.java:748) [na:1.8.0_181]
+2025-12-07 19:26:17.033 [Thread-9] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.15)
+
+2025-12-07 19:26:17.359 [restartedMain] INFO  com.exchange.ExchangeApplication - Starting ExchangeApplication using Java 1.8.0_181 on localhost with PID 77168 (/Users/data/exchange-backend/target/classes started by yiche in /Users/data/exchange-backend)
+2025-12-07 19:26:17.362 [restartedMain] DEBUG com.exchange.ExchangeApplication - Running with Spring Boot v2.7.15, Spring v5.3.29
+2025-12-07 19:26:17.364 [restartedMain] INFO  com.exchange.ExchangeApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-07 19:26:17.617 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-12-07 19:26:17.620 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-12-07 19:26:17.622 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 1 ms. Found 0 Redis repository interfaces.
+2025-12-07 19:26:17.675 [restartedMain] WARN  o.m.s.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.exchange]' package. Please check your configuration.
+2025-12-07 19:26:17.758 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-07 19:26:17.762 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-07 19:26:17.762 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.79]
+2025-12-07 19:26:17.767 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-12-07 19:26:17.768 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 392 ms
+2025-12-07 19:26:17.977 [restartedMain] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2025-12-07 19:26:18.050 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 654c621a-2037-4309-a42b-5b12cf133739
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-12-07 19:26:18.075 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3f895e4e, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4734a5af, org.springframework.security.web.context.SecurityContextPersistenceFilter@6ac120da, org.springframework.security.web.header.HeaderWriterFilter@182f466e, org.springframework.security.web.csrf.CsrfFilter@22a5a270, org.springframework.security.web.authentication.logout.LogoutFilter@1b64822f, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@12a3009, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@16005611, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@17ce7f38, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@2ccf1431, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@54675921, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@369969f5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@43748f6c, org.springframework.security.web.session.SessionManagementFilter@65f8b837, org.springframework.security.web.access.ExceptionTranslationFilter@6eba045f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@1b4c7129]
+2025-12-07 19:26:18.093 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-07 19:26:18.113 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-12-07 19:26:18.120 [restartedMain] INFO  com.exchange.ExchangeApplication - Started ExchangeApplication in 0.883 seconds (JVM running for 234.695)
+2025-12-07 19:26:18.123 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-12-07 19:26:40.017 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-07 19:26:40.020 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-07 19:26:40.024 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms

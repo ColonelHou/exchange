@@ -1,0 +1,173 @@
+package com.exchange.mapper;
+
+import com.exchange.domain.LeveragePosition;
+import org.apache.ibatis.annotations.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 杠杆头寸 Mapper
+ */
+@Mapper
+public interface LeveragePositionMapper {
+
+    /**
+     * 获取用户的所有开仓头寸
+     */
+    @Select("SELECT p.*, tp.symbol as trading_pair_symbol FROM leverage_positionss p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = 'OPEN' " +
+            "ORDER BY p.opened_at DESC")
+    List<LeveragePosition> findOpenPositions(@Param("userId") Long userId);
+
+    /**
+     * 获取用户的所有头寸（分页）
+     */
+    @Select("SELECT * FROM leverage_positions WHERE user_id = #{userId} ORDER BY opened_at DESC")
+    List<LeveragePosition> findByUserId(@Param("userId") Long userId);
+
+    /**
+     * 获取用户特定状态的头寸
+     */
+    @Select("SELECT p.*, tp.symbol as trading_pair_symbol FROM leverage_positionss p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = #{status} " +
+            "ORDER BY p.opened_at DESC")
+    List<LeveragePosition> findByUserIdAndStatus(@Param("userId") Long userId, @Param("status") String status);
+
+    /**
+     * 获取应该清算的头寸（保证金率低于清算线）
+     */
+    @Select("SELECT * FROM leverage_positions " +
+            "WHERE status = 'OPEN' AND margin_rate < maintenance_margin_rate")
+    List<LeveragePosition> findLiquidatablePositions();
+
+    /**
+     * 获取特定交易对的用户头寸
+     */
+    @Select("SELECT p.*, tp.symbol as trading_pair_symbol FROM leverage_positionss p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "JOIN trading_pair tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND tp.id = #{tradingPairId} AND p.status = 'OPEN'")
+    Optional<LeveragePosition> findOpenPositionByUserAndPair(@Param("userId") Long userId,
+                                                              @Param("tradingPairId") Long tradingPairId);
+
+    /**
+     * 统计用户的开仓头寸数量
+     */
+    @Select("SELECT COUNT(p.id) FROM leverage_positions p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = 'OPEN'")
+    long countOpenPositions(@Param("userId") Long userId);
+
+    /**
+     * 获取用户的总借贷额
+     */
+    @Select("SELECT COALESCE(SUM(p.loan_amount), 0) FROM leverage_positions p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = 'OPEN'")
+    BigDecimal getTotalLoanAmount(@Param("userId") Long userId);
+
+    /**
+     * 获取用户特定货币对的总借贷额
+     */
+    @Select("SELECT COALESCE(SUM(p.loan_amount), 0) FROM leverage_positions p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "JOIN trading_pair tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND tp.id = #{tradingPairId} AND p.status = 'OPEN'")
+    BigDecimal getTotalLoanAmountByPair(@Param("userId") Long userId, @Param("tradingPairId") Long tradingPairId);
+
+    /**
+     * 通过 selectOpenPositions 别名获取用户的开仓头寸（兼容Service中的调用）
+     */
+    @Select("SELECT p.*, tp.symbol as trading_pair_symbol FROM leverage_positionss p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = 'OPEN' " +
+            "ORDER BY p.opened_at DESC")
+    List<LeveragePosition> selectOpenPositions(@Param("userId") Long userId);
+
+    /**
+     * 通过 selectTotalLoanAmount 别名获取用户的总借贷额（兼容Service中的调用）
+     */
+    @Select("SELECT COALESCE(SUM(p.loan_amount), 0) FROM leverage_positions p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} AND p.status = 'OPEN'")
+    BigDecimal selectTotalLoanAmount(@Param("userId") Long userId);
+
+    /**
+     * 通过 selectLiquidatablePositions 别名获取应该清算的头寸
+     */
+    @Select("SELECT * FROM leverage_positions " +
+            "WHERE status = 'OPEN' AND margin_rate < maintenance_margin_rate")
+    List<LeveragePosition> selectLiquidatablePositions();
+
+    /**
+     * 获取所有头寸
+     */
+    @Select("SELECT * FROM leverage_positions")
+    List<LeveragePosition> selectAll();
+
+    /**
+     * 通过ID获取头寸
+     */
+    @Select("SELECT * FROM leverage_positions WHERE id = #{id}")
+    LeveragePosition selectById(@Param("id") Long id);
+
+    /**
+     * 通过用户ID获取头寸
+     */
+    @Select("SELECT * FROM leverage_positions WHERE user_id = #{userId} ORDER BY opened_at DESC")
+    List<LeveragePosition> selectByUserId(@Param("userId") Long userId);
+
+    /**
+     * 插入头寸
+     */
+    @Insert("INSERT INTO leverage_position " +
+            "(user_id, trading_pair_id, leverage, side, open_price, current_price, amount, loan_amount, " +
+            "interest, status, initial_margin, maintenance_margin_rate, liquidation_price, pnl, pnl_rate, " +
+            "margin_rate, opened_at, closed_at, liquidated_at, created_at, updated_at) " +
+            "VALUES (#{position.user.id}, #{position.tradingPair.id}, #{position.leverage}, #{position.side}, " +
+            "#{position.openPrice}, #{position.currentPrice}, #{position.amount}, #{position.loanAmount}, " +
+            "#{position.interest}, #{position.status}, #{position.initialMargin}, #{position.maintenanceMarginRate}, " +
+            "#{position.liquidationPrice}, #{position.pnl}, #{position.pnlRate}, #{position.marginRate}, " +
+            "#{position.openedAt}, #{position.closedAt}, #{position.liquidatedAt}, #{position.createdAt}, #{position.updatedAt})")
+    @Options(useGeneratedKeys = true, keyProperty = "position.id")
+    int insert(@Param("position") LeveragePosition position);
+
+    /**
+     * 通过ID更新头寸
+     */
+    @Update("UPDATE leverage_position SET " +
+            "user_id = #{entity.user.id}, trading_pair_id = #{entity.tradingPair.id}, leverage = #{entity.leverage}, " +
+            "side = #{entity.side}, open_price = #{entity.openPrice}, current_price = #{entity.currentPrice}, " +
+            "amount = #{entity.amount}, loan_amount = #{entity.loanAmount}, interest = #{entity.interest}, " +
+            "status = #{entity.status}, initial_margin = #{entity.initialMargin}, " +
+            "maintenance_margin_rate = #{entity.maintenanceMarginRate}, liquidation_price = #{entity.liquidationPrice}, " +
+            "pnl = #{entity.pnl}, pnl_rate = #{entity.pnlRate}, margin_rate = #{entity.marginRate}, " +
+            "opened_at = #{entity.openedAt}, closed_at = #{entity.closedAt}, liquidated_at = #{entity.liquidatedAt}, " +
+            "updated_at = #{entity.updatedAt} " +
+            "WHERE id = #{entity.id}")
+    int updateById(@Param("entity") LeveragePosition entity);
+
+    /**
+     * 通过用户ID分页获取头寸
+     */
+    @Select("SELECT p.*, tp.symbol as trading_pair_symbol FROM leverage_positions p " +
+            "JOIN trading_pairs tp ON p.trading_pair_id = tp.id " +
+            "WHERE p.user_id = #{userId} " +
+            "ORDER BY p.opened_at DESC " +
+            "LIMIT #{limit} OFFSET #{offset}")
+    List<LeveragePosition> selectByUserIdWithPagination(@Param("userId") Long userId,
+                                                      @Param("limit") int limit,
+                                                      @Param("offset") int offset);
+
+    /**
+     * 统计用户头寸总数
+     */
+    @Select("SELECT COUNT(*) FROM leverage_positions WHERE user_id = #{userId}")
+    long countByUserId(@Param("userId") Long userId);
+}

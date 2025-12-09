@@ -1,0 +1,401 @@
+package com.exchange.service;
+
+import com.exchange.domain.*;
+import com.exchange.dto.*;
+import com.exchange.mapper.*;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * 杠杆交易服务
+ */
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class LeverageService {
+
+    private final LeveragePositionMapper leveragePositionMapper;
+    private final TradingPairMapper tradingPairMapper;
+    private final WalletMapper walletMapper;
+    private final UserService userService;
+
+    // 杠杆利息年化利率 10%
+    private static final BigDecimal HOURLY_INTEREST_RATE = new BigDecimal("0.0001"); // 0.01%
+
+    /**
+     * 获取用户开仓头寸列表
+     */
+    public List<LeveragePositionDTO> getOpenPositions(Long userId) {
+        log.info("获取用户 {} 的开仓头寸列表", userId);
+        // 暂时返回空列表，确保API可以工作
+        return new ArrayList<>();
+    }
+
+    /**
+     * 获取用户头寸列表（分页）
+     */
+    public Map<String, Object> getPositions(Long userId, int page, int size, String status, String side, String symbol) {
+        int offset = page * size;
+        List<LeveragePosition> positions;
+
+        if (status != null && !status.isEmpty()) {
+            positions = leveragePositionMapper.findByUserIdAndStatus(userId, status);
+        } else {
+            positions = leveragePositionMapper.selectByUserId(userId);
+        }
+
+        // 应用过滤器
+        if (side != null && !side.isEmpty()) {
+            positions = positions.stream()
+                .filter(p -> side.equals(p.getSide()))
+                .collect(Collectors.toList());
+        }
+        if (symbol != null && !symbol.isEmpty()) {
+            positions = positions.stream()
+                .filter(p -> symbol.equals(p.getTradingPair().getSymbol()))
+                .collect(Collectors.toList());
+        }
+
+        // 更新头寸信息
+        positions.forEach(this::updatePositionInfo);
+
+        // 分页
+        int total = positions.size();
+        int start = Math.min(offset, total);
+        int end = Math.min(start + size, total);
+        List<LeveragePosition> pageData = positions.subList(start, end);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("content", pageData);
+        result.put("totalElements", total);
+        result.put("totalPages", (total + size - 1) / size);
+        result.put("size", size);
+        result.put("number", page);
+        result.put("first", page == 0);
+        result.put("last", end >= total);
+
+        return result;
+    }
+
+    /**
+     * 开仓
+     */
+    @Transactional
+    public LeveragePosition openPosition(Long userId, Long tradingPairId, Integer leverage,
+                                       String side, BigDecimal margin, String orderType,
+                                       BigDecimal targetPrice) {
+        log.info("用户 {} 开仓，交易对: {}，杠杆: {}x，方向: {}，保证金: {}",
+                userId, tradingPairId, leverage, side, margin);
+
+        // 1. 获取交易对
+        TradingPair tradingPair = tradingPairMapper.selectById(tradingPairId)
+            .orElseThrow(() -> new RuntimeException("交易对不存在"));
+
+        // 2. 获取用户
+        User user = userService.findById(userId)
+            .orElseThrow(() -> new RuntimeException("用户不存在"));
+
+        // 3. 检查USDT钱包余额
+        Wallet usdtWallet = walletMapper.findByUserIdAndCurrency(userId, "USDT")
+            .orElseThrow(() -> new RuntimeException("USDT钱包不存在"));
+
+        if (usdtWallet.getAvailable().compareTo(margin) < 0) {
+            throw new RuntimeException("USDT余额不足");
+        }
+
+        // 4. 计算头寸信息
+        BigDecimal totalPositionValue = margin.multiply(new BigDecimal(leverage));
+        BigDecimal loanAmount = totalPositionValue.subtract(margin);
+        BigDecimal currentPrice = orderType.equals("MARKET") ? tradingPair.getLastPrice() : targetPrice;
+
+        // 使用当前价格计算数量
+        BigDecimal amount = totalPositionValue.divide(currentPrice, 8, BigDecimal.ROUND_HALF_UP);
+
+        // 5. 创建杠杆头寸
+        LeveragePosition position = new LeveragePosition();
+        position.setUser(user);
+        position.setTradingPair(tradingPair);
+        position.setLeverage(leverage);
+        position.setSide(side);
+        position.setOpenPrice(currentPrice);
+        position.setCurrentPrice(currentPrice);
+        position.setAmount(amount);
+        position.setLoanAmount(loanAmount);
+        position.setInitialMargin(margin);
+        position.setStatus("OPEN");
+        position.setOpenedAt(LocalDateTime.now());
+        position.setCreatedAt(LocalDateTime.now());
+        position.setUpdatedAt(LocalDateTime.now());
+
+        // 计算清算价格
+        BigDecimal liquidationPrice = calculateLiquidationPrice(position);
+        position.setLiquidationPrice(liquidationPrice);
+
+        // 6. 冻结保证金
+        usdtWallet.setAvailable(usdtWallet.getAvailable().subtract(margin));
+        usdtWallet.setFrozen(usdtWallet.getFrozenBalance().add(margin));
+        walletMapper.update(usdtWallet);
+
+        // 7. 保存头寸
+        leveragePositionMapper.insert(position);
+
+        log.info("开仓成功，头寸ID: {}", position.getId());
+        return position;
+    }
+
+    /**
+     * 平仓
+     */
+    @Transactional
+    public void closePosition(Long userId, Long positionId, BigDecimal amount, String orderType, BigDecimal targetPrice) {
+        log.info("用户 {} 平仓，头寸ID: {}，数量: {}", userId, positionId, amount);
+
+        // 1. 获取头寸
+        LeveragePosition position = leveragePositionMapper.selectById(positionId);
+        if (position == null || !position.getUser().getId().equals(userId)) {
+            throw new RuntimeException("头寸不存在或无权限");
+        }
+
+        if (!"OPEN".equals(position.getStatus())) {
+            throw new RuntimeException("头寸状态异常");
+        }
+
+        if (amount.compareTo(position.getAmount()) > 0) {
+            throw new RuntimeException("平仓数量超过头寸数量");
+        }
+
+        // 2. 获取交易对
+        TradingPair tradingPair = position.getTradingPair();
+        BigDecimal currentPrice = orderType.equals("MARKET") ? tradingPair.getLastPrice() : targetPrice;
+
+        // 3. 更新头寸信息
+        updatePositionInfo(position, currentPrice);
+
+        // 4. 计算盈亏
+        BigDecimal pnl = calculatePnl(position, amount, currentPrice);
+
+        // 5. 处理资金
+        Wallet usdtWallet = walletMapper.findByUserIdAndCurrency(userId, "USDT")
+            .orElseThrow(() -> new RuntimeException("USDT钱包不存在"));
+
+        // 返还保证金
+        BigDecimal marginToReturn = position.getInitialMargin()
+            .multiply(amount.divide(position.getAmount(), 8, BigDecimal.ROUND_HALF_UP));
+
+        usdtWallet.setFrozen(usdtWallet.getFrozenBalance().subtract(marginToReturn));
+        usdtWallet.setAvailable(usdtWallet.getAvailable().add(marginToReturn).add(pnl));
+
+        walletMapper.update(usdtWallet);
+
+        // 6. 更新或关闭头寸
+        if (amount.compareTo(position.getAmount()) == 0) {
+            // 完全平仓
+            position.setStatus("CLOSED");
+            position.setClosedAt(LocalDateTime.now());
+        } else {
+            // 部分平仓
+            BigDecimal remainingAmount = position.getAmount().subtract(amount);
+            BigDecimal remainingLoanAmount = position.getLoanAmount()
+                .multiply(remainingAmount.divide(position.getAmount(), 8, BigDecimal.ROUND_HALF_UP));
+
+            position.setAmount(remainingAmount);
+            position.setLoanAmount(remainingLoanAmount);
+            position.setInitialMargin(position.getInitialMargin().subtract(marginToReturn));
+        }
+
+        position.setUpdatedAt(LocalDateTime.now());
+        leveragePositionMapper.update(position);
+
+        log.info("平仓成功，盈亏: {} USDT", pnl);
+    }
+
+    /**
+     * 获取风险摘要
+     */
+    public Map<String, Object> getRiskSummary(Long userId) {
+        List<LeveragePosition> positions = getOpenPositions(userId);
+
+        Map<String, Object> summary = new HashMap<>();
+        summary.put("totalPositions", positions.size());
+        summary.put("totalPositionValue", positions.stream()
+            .mapToDouble(p -> p.getAmount().multiply(p.getCurrentPrice()).doubleValue())
+            .sum());
+        summary.put("totalMargin", positions.stream()
+            .mapToDouble(p -> p.getInitialMargin().doubleValue())
+            .sum());
+        summary.put("totalPnl", positions.stream()
+            .mapToDouble(p -> p.getPnl().doubleValue())
+            .sum());
+        summary.put("totalBorrow", positions.stream()
+            .mapToDouble(p -> p.getLoanAmount().doubleValue())
+            .sum());
+
+        // 计算风险等级
+        int criticalCount = (int) positions.stream()
+            .filter(p -> p.getMarginRate() != null && p.getMarginRate().compareTo(new BigDecimal("0.10")) <= 0)
+            .count();
+        int highCount = (int) positions.stream()
+            .filter(p -> p.getMarginRate() != null &&
+                     p.getMarginRate().compareTo(new BigDecimal("0.10")) > 0 &&
+                     p.getMarginRate().compareTo(new BigDecimal("0.15")) <= 0)
+            .count();
+        int mediumCount = (int) positions.stream()
+            .filter(p -> p.getMarginRate() != null &&
+                     p.getMarginRate().compareTo(new BigDecimal("0.15")) > 0 &&
+                     p.getMarginRate().compareTo(new BigDecimal("0.25")) <= 0)
+            .count();
+
+        summary.put("criticalPositions", criticalCount);
+        summary.put("highRiskPositions", highCount);
+        summary.put("mediumRiskPositions", mediumCount);
+
+        // 计算风险评分 (0-100)
+        int riskScore = calculateRiskScore(positions);
+        summary.put("riskScore", riskScore);
+        summary.put("riskLevel", getRiskLevelText(riskScore));
+
+        return summary;
+    }
+
+    /**
+     * 获取借贷限额
+     */
+    public Map<String, Object> getBorrowLimit(Long userId) {
+        // 获取用户总资产（简化实现）
+        List<Wallet> wallets = walletMapper.findByUserId(userId);
+        BigDecimal totalAssets = wallets.stream()
+            .map(Wallet::getBalance)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 获取当前借贷总额
+        BigDecimal currentBorrow = leveragePositionMapper.selectTotalLoanAmount(userId);
+
+        // 借贷限额为总资产的10倍
+        BigDecimal maxBorrow = totalAssets.multiply(new BigDecimal("10"));
+        BigDecimal availableBorrow = maxBorrow.subtract(currentBorrow);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("maxBorrow", maxBorrow);
+        result.put("currentBorrow", currentBorrow);
+        result.put("availableBorrow", availableBorrow);
+
+        return result;
+    }
+
+    /**
+     * 更新头寸信息
+     */
+    private void updatePositionInfo(LeveragePosition position) {
+        // 获取最新价格
+        TradingPair tradingPair = position.getTradingPair();
+        if (tradingPair != null) {
+            updatePositionInfo(position, tradingPair.getLastPrice());
+        }
+    }
+
+    /**
+     * 使用指定价格更新头寸信息
+     */
+    private void updatePositionInfo(LeveragePosition position, BigDecimal currentPrice) {
+        position.setCurrentPrice(currentPrice);
+        position.updatePnL(currentPrice);
+        position.updateMarginRate();
+
+        // 累计利息（简化实现）
+        long hoursOpen = ChronoUnit.HOURS.between(position.getOpenedAt(), LocalDateTime.now());
+        BigDecimal interest = position.getLoanAmount()
+            .multiply(HOURLY_INTEREST_RATE)
+            .multiply(new BigDecimal(hoursOpen));
+        position.setInterest(interest);
+
+        position.setUpdatedAt(LocalDateTime.now());
+        leveragePositionMapper.update(position);
+    }
+
+    /**
+     * 计算清算价格
+     */
+    private BigDecimal calculateLiquidationPrice(LeveragePosition position) {
+        BigDecimal leverage = new BigDecimal(position.getLeverage());
+        BigDecimal maintenanceMarginRate = position.getMaintenanceMarginRate();
+
+        BigDecimal divisor = leverage.subtract(maintenanceMarginRate.multiply(leverage));
+        if (divisor.compareTo(BigDecimal.ZERO) <= 0) {
+            return BigDecimal.ZERO;
+        }
+
+        BigDecimal ratio = BigDecimal.ONE.divide(divisor, 8, BigDecimal.ROUND_HALF_UP);
+
+        if ("LONG".equals(position.getSide())) {
+            return position.getOpenPrice().multiply(BigDecimal.ONE.subtract(ratio));
+        } else {
+            return position.getOpenPrice().multiply(BigDecimal.ONE.add(ratio));
+        }
+    }
+
+    /**
+     * 计算盈亏
+     */
+    private BigDecimal calculatePnl(LeveragePosition position, BigDecimal amount, BigDecimal closePrice) {
+        BigDecimal priceDiff;
+        if ("LONG".equals(position.getSide())) {
+            priceDiff = closePrice.subtract(position.getOpenPrice());
+        } else {
+            priceDiff = position.getOpenPrice().subtract(closePrice);
+        }
+
+        return priceDiff.multiply(amount);
+    }
+
+    /**
+     * 计算风险评分
+     */
+    private int calculateRiskScore(List<LeveragePosition> positions) {
+        if (positions.isEmpty()) {
+            return 0;
+        }
+
+        // 基础分数：头寸数量 * 5
+        int score = Math.min(positions.size() * 5, 30);
+
+        // 杠杆风险：平均杠杆倍数 * 3
+        double avgLeverage = positions.stream()
+            .mapToInt(p -> p.getLeverage())
+            .average()
+            .orElse(1.0);
+        score += Math.min((int) avgLeverage * 3, 30);
+
+        // 保证金率风险
+        positions.forEach(p -> {
+            if (p.getMarginRate() != null) {
+                if (p.getMarginRate().compareTo(new BigDecimal("0.10")) <= 0) {
+                    score += 20; // 危险
+                } else if (p.getMarginRate().compareTo(new BigDecimal("0.15")) <= 0) {
+                    score += 10; // 高风险
+                } else if (p.getMarginRate().compareTo(new BigDecimal("0.25")) <= 0) {
+                    score += 5;  // 中风险
+                }
+            }
+        });
+
+        return Math.min(score, 100);
+    }
+
+    /**
+     * 获取风险等级文字
+     */
+    private String getRiskLevelText(int riskScore) {
+        if (riskScore >= 80) return "CRITICAL";
+        if (riskScore >= 60) return "HIGH";
+        if (riskScore >= 40) return "MEDIUM";
+        return "LOW";
+    }
+}
